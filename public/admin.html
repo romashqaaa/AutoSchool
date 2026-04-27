@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Драйв Мастер</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #0f172a;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar h2 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e11d48;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: #e11d48;
+            color: white;
+        }
+        .logout-btn {
+            margin-top: 40px;
+            background: #334155;
+            color: white !important;
+        }
+        .logout-btn:hover {
+            background: #b91c1c !important;
+        }
+        /* Main content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px 40px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .stat-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e11d48;
+        }
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-new { background: #fee2e2; color: #b91c1c; }
+        .status-processing { background: #fef3c7; color: #92400e; }
+        .status-completed { background: #dcfce7; color: #166534; }
+        button {
+            background: #e11d48;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        button:hover { background: #b91c1c; transform: translateY(-1px); }
+        .btn-small {
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            margin: 0 4px;
+        }
+        .btn-edit {
+            background: #3b82f6;
+        }
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .btn-success {
+            background: #10b981;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            width: 500px;
+            max-width: 90%;
+        }
+        .modal-content input, .modal-content textarea, .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+        .modal-content h3 {
+            margin-bottom: 20px;
+        }
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .star {
+            font-size: 24px;
+            cursor: pointer;
+            color: #cbd5e1;
+        }
+        .star.active {
+            color: #fbbf24;
+        }
+        @media (max-width: 768px) {
+            .sidebar { width: 80px; padding: 16px 8px; }
+            .sidebar nav a span:not(.emoji) { display: none; }
+            .main-content { margin-left: 80px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="admin-container">
+    <div class="sidebar">
+        <h2>🚗 Drive Master</h2>
+        <nav>
+            <a onclick="showSection('dashboard')" class="active" id="nav-dashboard">📊 Главная</a>
+            <a onclick="showSection('applications')">📋 Обратная связь</a>
+            <a onclick="showSection('reviews')">⭐ Отзывы</a>
+            <a href="/admin/logout" class="logout-btn">🚪 Выйти</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <!-- Дашборд -->
+        <div id="dashboard-section">
+            <div class="stats-grid" id="stats-container"></div>
+            <div class="section-card">
+                <h3>📝 Последние заявки</h3>
+                <div id="recent-applications"></div>
+            </div>
+        </div>
+
+        <!-- Заявки (обратная связь) -->
+        <div id="applications-section" style="display:none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>📋 Все заявки</h2>
+                    <button onclick="exportApplications()">📥 Экспорт в CSV</button>
+                </div>
+                <div id="applications-list"></div>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <div id="reviews-section" style="display:none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>⭐ Управление отзывами</h2>
+                    <button onclick="showAddReviewModal()">+ Добавить отзыв</button>
+                </div>
+                <div id="reviews-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка добавления/редактирования отзыва -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <h3 id="reviewModalTitle">Добавить отзыв</h3>
+        <input type="hidden" id="reviewId">
+        <input type="text" id="reviewName" placeholder="Имя">
+        <textarea id="reviewText" rows="3" placeholder="Текст отзыва"></textarea>
+        <div class="rating-stars" id="ratingStars">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+        </div>
+        <button onclick="saveReview()">Сохранить</button>
+        <button onclick="closeModal('reviewModal')" style="background:#64748b; margin-top:10px;">Отмена</button>
+    </div>
+</div>
+
+<script>
+    let currentSection = 'dashboard';
+    let currentRating = 5;
+
+    // Инициализация звезд рейтинга
+    function initRatingStars() {
+        const stars = document.querySelectorAll('#ratingStars .star');
+        stars.forEach(star => {
+            star.onclick = () => {
+                const rating = parseInt(star.dataset.rating);
+                currentRating = rating;
+                stars.forEach(s => {
+                    if (parseInt(s.dataset.rating) <= rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            };
+        });
+    }
+
+    async function fetchJSON(url, options = {}) {
+        const res = await fetch(url, options);
+        if (res.status === 401) {
+            window.location.href = '/login.html';
+            throw new Error('Unauthorized');
+        }
+        return res.json();
+    }
+
+    function showSection(section) {
+        document.querySelectorAll('#dashboard-section, #applications-section, #reviews-section').forEach(el => el.style.display = 'none');
+        document.getElementById(`${section}-section`).style.display = 'block';
+        document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById(`nav-${section}`)?.classList.add('active');
+        currentSection = section;
+        if (section === 'dashboard') loadDashboard();
+        if (section === 'applications') loadApplications();
+        if (section === 'reviews') loadReviews();
+    }
+
+    async function loadDashboard() {
+        const stats = await fetchJSON('/api/admin/stats');
+        document.getElementById('stats-container').innerHTML = `
+  <div class="stat-card"><h3>Всего заявок</h3><div class="stat-number">${stats.total_applications}</div></div>
+  <div class="stat-card"><h3>Новые заявки</h3><div class="stat-number">${stats.new_applications}</div></div>
+  <div class="stat-card"><h3>Всего отзывов</h3><div class="stat-number">${stats.total_reviews}</div></div>
+  <div class="stat-card"><h3>На сайте</h3><div class="stat-number">${stats.visible_reviews}</div></div>
+`;
+        const apps = await fetchJSON('/api/admin/applications');
+        document.getElementById('recent-applications').innerHTML = `
+            <table>
+                <thead><tr><th>Имя</th><th>Телефон</th><th>Курс</th><th>Статус</th><th>Дата</th></tr></thead>
+                <tbody>
+                    ${apps.slice(0,5).map(a => `
+                        <tr>
+                            <td>${escapeHtml(a.name)}</td>
+                            <td>${escapeHtml(a.phone)}</td>
+                            <td>${escapeHtml(a.course)}</td>
+                            <td><span class="status-badge status-${a.status}">${getStatusText(a.status)}</span></td>
+                            <td>${new Date(a.created_at).toLocaleDateString()}</td>
+                        </tr>
+                    `).join('')}
+                    ${apps.length === 0 ? '<tr><td colspan="5">Нет заявок</td></tr>' : ''}
+                </tbody>
+            </table>
+        `;
+    }
+
+    async function loadApplications() {
+        const apps = await fetchJSON('/api/admin/applications');
+        document.getElementById('applications-list').innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Имя</th><th>Телефон</th><th>Курс</th><th>Комментарий</th><th>Дата</th><th>Статус</th><th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${apps.map(a => `
+                        <tr>
+                            <td>${a.id}</td>
+                            <td><strong>${escapeHtml(a.name)}</strong></td>
+                            <td>${escapeHtml(a.phone)}</td>
+                            <td>${escapeHtml(a.course)}</td>
+                            <td>${escapeHtml(a.comment || '-')}</td>
+                            <td>${new Date(a.created_at).toLocaleString()}</td>
+                            <td>
+                                <select onchange="updateStatus(${a.id}, this.value)" class="status-select">
+                                    <option ${a.status==='new'?'selected':''} value="new">🟡 Новый</option>
+                                    <option ${a.status==='processing'?'selected':''} value="processing">🟠 В работе</option>
+                                    <option ${a.status==='completed'?'selected':''} value="completed">✅ Завершён</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button onclick="deleteApplication(${a.id})" class="btn-small btn-danger">🗑 Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+ async function loadReviews() {
+  const reviews = await fetchJSON('/api/admin/reviews');
+  document.getElementById('reviews-list').innerHTML = `
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Имя</th><th>Отзыв</th><th>Рейтинг</th><th>Дата</th><th>На сайте</th><th>Действия</th></tr>
+      </thead>
+      <tbody>
+        ${reviews.map(r => `
+          <tr>
+            <td>${r.id}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td style="max-width:300px;">${escapeHtml(r.text.substring(0, 100))}${r.text.length > 100 ? '...' : ''}</td>
+            <td>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</td>
+            <td>${new Date(r.created_at).toLocaleString()}</td>
+            <td><input type="checkbox" ${r.visible ? 'checked' : ''} onchange="toggleReviewVisible(${r.id}, this.checked)"></td>
+            <td>
+              <button onclick="editReview(${r.id}, '${escapeHtml(r.name)}', '${escapeHtml(r.text)}', ${r.rating})" class="btn-small btn-edit">✏️ Редактировать</button>
+              <button onclick="deleteReview(${r.id})" class="btn-small btn-danger">🗑 Удалить</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+    async function updateStatus(id, status) {
+        await fetch(`/api/admin/applications/${id}/status`, { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify({ status }) 
+        });
+        loadApplications();
+        if (currentSection === 'dashboard') loadDashboard();
+    }
+
+    async function deleteApplication(id) {
+        if (confirm('Удалить заявку?')) {
+            await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
+            loadApplications();
+            if (currentSection === 'dashboard') loadDashboard();
+        }
+    }
+
+    async function toggleReviewVisible(id, visible) {
+  await fetch(`/api/admin/reviews/${id}/visible`, { 
+    method: 'PUT', 
+    headers: { 'Content-Type': 'application/json' }, 
+    body: JSON.stringify({ visible }) 
+  });
+  
+  // Показываем уведомление
+  if (visible) {
+    alert('✅ Отзыв опубликован на сайте');
+  } else {
+    alert('⏸ Отзыв скрыт с сайта');
+  }
+  
+  loadReviews();
+  if (currentSection === 'dashboard') loadDashboard();
+}
+
+    async function deleteReview(id) {
+        if (confirm('Удалить отзыв?')) {
+            await fetch(`/api/admin/reviews/${id}`, { method: 'DELETE' });
+            loadReviews();
+            if (currentSection === 'dashboard') loadDashboard();
+        }
+    }
+
+    function showAddReviewModal() {
+        document.getElementById('reviewModalTitle').innerText = 'Добавить отзыв';
+        document.getElementById('reviewId').value = '';
+        document.getElementById('reviewName').value = '';
+        document.getElementById('reviewText').value = '';
+        currentRating = 5;
+        updateStarsDisplay();
+        document.getElementById('reviewModal').style.display = 'flex';
+    }
+
+    function editReview(id, name, text, rating) {
+        document.getElementById('reviewModalTitle').innerText = 'Редактировать отзыв';
+        document.getElementById('reviewId').value = id;
+        document.getElementById('reviewName').value = name;
+        document.getElementById('reviewText').value = text;
+        currentRating = rating;
+        updateStarsDisplay();
+        document.getElementById('reviewModal').style.display = 'flex';
+    }
+
+    function updateStarsDisplay() {
+        const stars = document.querySelectorAll('#ratingStars .star');
+        stars.forEach(star => {
+            if (parseInt(star.dataset.rating) <= currentRating) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+
+    async function saveReview() {
+        const id = document.getElementById('reviewId').value;
+        const name = document.getElementById('reviewName').value;
+        const text = document.getElementById('reviewText').value;
+        
+        if (!name || !text) {
+            alert('Заполните имя и текст отзыва');
+            return;
+        }
+
+        if (id) {
+            // Редактирование
+            await fetch(`/api/admin/reviews/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, text, rating: currentRating })
+            });
+        } else {
+            // Добавление
+            await fetch('/api/admin/reviews', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, text, rating: currentRating })
+            });
+        }
+        
+        closeModal('reviewModal');
+        loadReviews();
+        if (currentSection === 'dashboard') loadDashboard();
+    }
+
+    function exportApplications() {
+        fetch('/api/admin/applications')
+            .then(res => res.json())
+            .then(apps => {
+                let csv = "ID,Имя,Телефон,Курс,Комментарий,Дата,Статус\n";
+                apps.forEach(a => {
+                    csv += `${a.id},"${a.name}","${a.phone}","${a.course}","${a.comment || ''}","${a.created_at}","${a.status}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.href = url;
+                link.setAttribute('download', 'applications.csv');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+    }
+
+    function getStatusText(status) {
+        const statusMap = {
+            'new': '🟡 Новый',
+            'processing': '🟠 В работе',
+            'completed': '✅ Завершён'
+        };
+        return statusMap[status] || status;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function closeModal(id) { 
+        document.getElementById(id).style.display = 'none'; 
+    }
+
+    window.onclick = function(e) { 
+        if (e.target.classList.contains('modal')) e.target.style.display = 'none'; 
+    };
+
+    // Инициализация
+    initRatingStars();
+    loadDashboard();
+</script>
+</body>
+</html>

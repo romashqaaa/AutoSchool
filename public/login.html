@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в админ-панель</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #e11d48;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e11d48;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e11d48;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #b91c1c;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .info {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .info strong {
+            color: #e11d48;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            color: #e11d48;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <div style="font-size: 50px;">🚗</div>
+            <h1>Драйв Мастер</h1>
+            <p>Вход в админ-панель</p>
+        </div>
+
+        <div id="errorMessage" class="error">
+            ❌ Неверный логин или пароль
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="username" name="username" required autocomplete="off" placeholder="admin">
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="password" name="password" required autocomplete="off" placeholder="admin123">
+            </div>
+
+            <button type="submit">Войти</button>
+        </form>
+
+        <div class="info">
+            🔐 Тестовые данные:<br>
+            <strong>Логин: admin</strong><br>
+            <strong>Пароль: admin123</strong>
+        </div>
+
+        <div class="back-link">
+            <a href="/">← Вернуться на сайт</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const errorDiv = document.getElementById('errorMessage');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Скрываем ошибку
+            errorDiv.classList.remove('show');
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                // Проверяем, что ответ - JSON
+                const text = await response.text();
+                console.log('Raw response:', text);
+                
+                // Пробуем распарсить JSON
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    console.error('Не JSON ответ:', text);
+                    errorDiv.textContent = '❌ Ошибка сервера. Попробуйте позже.';
+                    errorDiv.classList.add('show');
+                    return;
+                }
+                
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    errorDiv.textContent = '❌ ' + (data.error || 'Неверный логин или пароль');
+                    errorDiv.classList.add('show');
+                    document.getElementById('password').value = '';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                errorDiv.textContent = '❌ Ошибка соединения с сервером';
+                errorDiv.classList.add('show');
+            }
+        });
+        
+        // Автофокус на поле логина
+        document.getElementById('username').focus();
+    </script>
+</body>
+</html>
