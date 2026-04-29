@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкторы — Автошкола «Драйв Мастер»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <style>
+        .instructors-hero {
+            background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 50%, #fff1f2 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        
+        .instructors-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        
+        .instructor-profile {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 32px;
+            align-items: start;
+            transition: transform 0.3s ease;
+        }
+        
+        .instructor-profile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .instructor-photo {
+            width: 140px;
+            height: 140px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #64748b;
+        }
+        
+        .instructor-details h2 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        
+        .instructor-specialty {
+            display: inline-block;
+            background: #fff1f2;
+            color: #e11d48;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        
+        .instructor-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .info-item {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .info-item .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e11d48;
+        }
+        
+        .info-item .label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        
+        .instructor-description {
+            color: #475569;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .instructor-profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 28px;
+            }
+            
+            .instructor-photo {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <img src="img/logo-no-bg-preview (carve.photos).png" alt="Логотип"><span>Драйв Мастер</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="tariffs.html">Цены</a>
+                <a href="instructors.html" style="color:#e11d48; border-bottom-color:#e11d48;">Инструкторы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="index.html#contact" class="phone-header"> +7 (495) 123-45-67</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="instructors-hero">
+            <div class="container">
+                <h1>Наши инструкторы</h1>
+                <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Команда опытных преподавателей с многолетним стажем. Каждый найдёт подход лично к вам.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <!-- Алексей -->
+                <div class="instructor-profile">
+                    <div class="instructor-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="instructor-details">
+                        <h2>Алексей Смирнов</h2>
+                        <span class="instructor-specialty">Старший инструктор • МКПП/АКПП</span>
+                        <div class="stars" style="margin: 12px 0;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span style="color: #64748b; margin-left: 8px;">5.0 (120 отзывов)</span>
+                        </div>
+                        
+                        <div class="instructor-info-grid">
+                            <div class="info-item">
+                                <div class="value">12 лет</div>
+                                <div class="label">Стаж</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">500+</div>
+                                <div class="label">Учеников</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">98%</div>
+                                <div class="label">Сдача с 1 раза</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">МКПП/АКПП</div>
+                                <div class="label">Специализация</div>
+                            </div>
+                        </div>
+                        
+                        <p class="instructor-description">
+                            Алексей — наш самый опытный инструктор. Выпустил более 500 учеников, большинство из которых сдали экзамен с первого раза. 
+                            Специализируется на обучении с нуля, отлично работает с учениками любого возраста. Спокойный, терпеливый, объясняет сложные вещи простым языком.
+                        </p>
+                        
+                        <p style="color: #64748b; font-style: italic;">«Моя цель — чтобы каждый ученик чувствовал себя уверенно за рулём в любой дорожной ситуации.»</p>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-calendar-check"></i> Записаться к Алексею
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Марина -->
+                <div class="instructor-profile">
+                    <div class="instructor-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="instructor-details">
+                        <h2>Марина Колесова</h2>
+                        <span class="instructor-specialty">Инструктор • АКПП, новички</span>
+                        <div class="stars" style="margin: 12px 0;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span style="color: #64748b; margin-left: 8px;">4.8 (95 отзывов)</span>
+                        </div>
+                        
+                        <div class="instructor-info-grid">
+                            <div class="info-item">
+                                <div class="value">8 лет</div>
+                                <div class="label">Стаж</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">350+</div>
+                                <div class="label">Учеников</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">95%</div>
+                                <div class="label">Сдача с 1 раза</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">АКПП</div>
+                                <div class="label">Специализация</div>
+                            </div>
+                        </div>
+                        
+                        <p class="instructor-description">
+                            Марина специализируется на обучении новичков и тех, кто боится садиться за руль. Работает только с автоматической коробкой передач. 
+                            Её подход — мягкое обучение без стресса. Умеет находить общий язык даже с самыми нерешительными учениками.
+                        </p>
+                        
+                        <p style="color: #64748b; font-style: italic;">«Вождение — это навык, которому может научиться каждый. Главное — правильный подход и поддержка.»</p>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-calendar-check"></i> Записаться к Марине
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Денис -->
+                <div class="instructor-profile">
+                    <div class="instructor-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="instructor-details">
+                        <h2>Денис Орлов</h2>
+                        <span class="instructor-specialty" style="background: #0f172a; color: white;">Инструктор • Экстрим-вождение и мотоцикл</span>
+                        <div class="stars" style="margin: 12px 0;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span style="color: #64748b; margin-left: 8px;">5.0 (75 отзывов)</span>
+                        </div>
+                        
+                        <div class="instructor-info-grid">
+                            <div class="info-item">
+                                <div class="value">15 лет</div>
+                                <div class="label">Стаж</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">400+</div>
+                                <div class="label">Учеников</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">97%</div>
+                                <div class="label">Сдача с 1 раза</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="value">B, A</div>
+                                <div class="label">Категории</div>
+                            </div>
+                        </div>
+                        
+                        <p class="instructor-description">
+                            Денис — инструктор с самым большим стажем в нашей команде. Ведёт обучение по категории B (МКПП) и категории A (мотоцикл). 
+                            Также проводит занятия по экстремальному и контраварийному вождению. Его ученики чувствуют себя уверенно в любых дорожных условиях.
+                        </p>
+                        
+                        <p style="color: #64748b; font-style: italic;">«Безопасность на дороге — превыше всего. Учу предвидеть опасные ситуации и правильно на них реагировать.»</p>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-calendar-check"></i> Записаться к Денису
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Автошкола «Драйв Мастер». Все права защищены. Лицензия № АА-123456.</p>
+            <p style="margin-top: 8px; font-size:0.9rem;">Политика конфиденциальности • Публичная оферта</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

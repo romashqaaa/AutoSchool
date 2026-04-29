@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены — Автошкола «Драйв Мастер»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <style>
+        .tariffs-hero {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #f1f5f9 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        
+        .tariffs-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        
+        .tariff-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        
+        .tariff-card-detailed {
+            background: white;
+            border-radius: 28px;
+            padding: 36px 28px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tariff-card-detailed:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tariff-card-detailed.popular {
+            border: 2px solid #e11d48;
+            box-shadow: 0 8px 24px rgba(225,29,72,0.15);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e11d48;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .tariff-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .tariff-price {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .tariff-price .amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #e11d48;
+        }
+        
+        .tariff-price .period {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        
+        .tariff-features {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 24px;
+        }
+        
+        .tariff-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .tariff-features li i.fa-check {
+            color: #10b981;
+        }
+        
+        .tariff-features li i.fa-times {
+            color: #ef4444;
+        }
+        
+        .additional-services {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 28px;
+            margin-top: 40px;
+        }
+        
+        .additional-services h3 {
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .service-item:last-child {
+            border-bottom: none;
+        }
+        
+        .service-name {
+            font-weight: 500;
+        }
+        
+        .service-price {
+            font-weight: 700;
+            color: #e11d48;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .tariff-cards {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <img src="img/logo-no-bg-preview (carve.photos).png" alt="Логотип"><span>Драйв Мастер</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="tariffs.html" style="color:#e11d48; border-bottom-color:#e11d48;">Цены</a>
+                <a href="instructors.html">Инструкторы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="index.html#contact" class="phone-header"> +7 (495) 123-45-67</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="tariffs-hero">
+            <div class="container">
+                <h1>Тарифы и цены</h1>
+                <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Прозрачные цены без скрытых платежей. Выберите тариф под свой бюджет и цели.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <!-- Карточки тарифов -->
+                <div class="tariff-cards">
+                    <!-- Базовый -->
+                    <div class="tariff-card-detailed">
+                        <div class="tariff-name">Базовый</div>
+                        <div class="tariff-price">
+                            <span class="amount">32 000</span> ₽
+                            <div class="period">полный курс</div>
+                        </div>
+                        <ul class="tariff-features">
+                            <li><i class="fas fa-check"></i> 56 часов теории (онлайн)</li>
+                            <li><i class="fas fa-check"></i> 28 часов вождения (МКПП)</li>
+                            <li><i class="fas fa-check"></i> Учебные материалы</li>
+                            <li><i class="fas fa-check"></i> Доступ к онлайн-платформе</li>
+                            <li><i class="fas fa-times"></i> Вебинары с преподавателем</li>
+                            <li><i class="fas fa-times"></i> Топливный сбор включён</li>
+                            <li><i class="fas fa-times"></i> Автомобиль на экзамен</li>
+                            <li><i class="fas fa-times"></i> Доп. занятия</li>
+                        </ul>
+                        <a href="index.html#contact" class="btn-primary" style="justify-content:center; width:100%;">
+                            Записаться
+                        </a>
+                    </div>
+                    
+                    <!-- Комфорт -->
+                    <div class="tariff-card-detailed popular">
+                        <div class="popular-badge">Самый популярный</div>
+                        <div class="tariff-name">Комфорт</div>
+                        <div class="tariff-price">
+                            <span class="amount">42 000</span> ₽
+                            <div class="period">полный курс</div>
+                        </div>
+                        <ul class="tariff-features">
+                            <li><i class="fas fa-check"></i> 56 часов теории + вебинары</li>
+                            <li><i class="fas fa-check"></i> 36 часов вождения (АКПП/МКПП)</li>
+                            <li><i class="fas fa-check"></i> Топливный сбор включён</li>
+                            <li><i class="fas fa-check"></i> Учебные материалы</li>
+                            <li><i class="fas fa-check"></i> Доступ к онлайн-платформе</li>
+                            <li><i class="fas fa-check"></i> Вебинары с преподавателем</li>
+                            <li><i class="fas fa-times"></i> Автомобиль на экзамен</li>
+                            <li><i class="fas fa-times"></i> Доп. занятия</li>
+                        </ul>
+                        <a href="index.html#contact" class="btn-primary" style="justify-content:center; width:100%;">
+                            Записаться
+                        </a>
+                    </div>
+                    
+                    <!-- Премиум -->
+                    <div class="tariff-card-detailed">
+                        <div class="tariff-name">Премиум</div>
+                        <div class="tariff-price">
+                            <span class="amount">55 000</span> ₽
+                            <div class="period">полный курс</div>
+                        </div>
+                        <ul class="tariff-features">
+                            <li><i class="fas fa-check"></i> 56 часов теории + индивидуально</li>
+                            <li><i class="fas fa-check"></i> 42 часа вождения (АКПП)</li>
+                            <li><i class="fas fa-check"></i> Автомобиль на экзамен</li>
+                            <li><i class="fas fa-check"></i> 2 дополнительных занятия</li>
+                            <li><i class="fas fa-check"></i> Топливный сбор включён</li>
+                            <li><i class="fas fa-check"></i> Учебные материалы</li>
+                            <li><i class="fas fa-check"></i> Вебинары с преподавателем</li>
+                            <li><i class="fas fa-check"></i> Помощь с записью в ГИБДД</li>
+                        </ul>
+                        <a href="index.html#contact" class="btn-primary" style="justify-content:center; width:100%;">
+                            Записаться
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Дополнительные услуги -->
+                <div class="additional-services">
+                    <h3>Дополнительные услуги</h3>
+                    <div class="service-item">
+                        <span class="service-name">Дополнительное занятие по вождению (МКПП)</span>
+                        <span class="service-price">2 000 ₽/час</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Дополнительное занятие по вождению (АКПП)</span>
+                        <span class="service-price">2 200 ₽/час</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Восстановление навыков вождения</span>
+                        <span class="service-price">от 1 800 ₽/час</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Контраварийная подготовка</span>
+                        <span class="service-price">3 500 ₽/час</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Парковка и сложные элементы</span>
+                        <span class="service-price">2 500 ₽/час</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Аренда автомобиля на экзамен</span>
+                        <span class="service-price">3 000 ₽</span>
+                    </div>
+                </div>
+                
+                
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Автошкола «Драйв Мастер». Все права защищены. Лицензия № АА-123456.</p>
+            <p style="margin-top: 8px; font-size:0.9rem;">Политика конфиденциальности • Публичная оферта</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

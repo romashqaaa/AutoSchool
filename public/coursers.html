@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы — Автошкола «Драйв Мастер»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <style>
+        /* Стили, специфичные для страницы курсов */
+        .courses-hero {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffffff 50%, #fef2f2 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        
+        .courses-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        
+        .courses-hero .subtitle {
+            color: #64748b;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .course-detail {
+            background: white;
+            border-radius: 32px;
+            padding: 48px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .course-detail:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .course-detail:nth-child(even) .course-info {
+            direction: ltr;
+        }
+        
+        .course-icon {
+            font-size: 8rem;
+            color: #e11d48;
+            text-align: center;
+            padding: 40px;
+            background: #fff1f2;
+            border-radius: 24px;
+        }
+        .course-icon img{
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+        }
+        .course-info h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        
+        .course-info .price-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e11d48;
+            margin: 16px 0;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin: 24px 0;
+        }
+        
+        .course-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+        
+        .course-features li i {
+            color: #e11d48;
+            font-size: 1.2rem;
+        }
+        
+        .course-guarantee {
+            background: #fef2f2;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #be123c;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .course-detail {
+                grid-template-columns: 1fr;
+                padding: 28px;
+                gap: 24px;
+            }
+            
+            .course-detail:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .course-icon {
+                font-size: 5rem;
+                padding: 0;
+                display: flex;
+                height: 30px;
+                
+            }
+            .course-icon img{
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <img src="img/logo-no-bg-preview (carve.photos).png" alt="Логотип"><span>Драйв Мастер</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html" style="color:#e11d48; border-bottom-color:#e11d48;">Курсы</a>
+                <a href="tariffs.html">Цены</a>
+                <a href="instructors.html">Инструкторы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="index.html#contact" class="phone-header"> +7 (495) 123-45-67</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Заголовок страницы -->
+        <section class="courses-hero">
+            <div class="container">
+                <h1>Наши курсы вождения</h1>
+                <p class="subtitle">Выберите программу под свой уровень подготовки и начните путь к уверенному вождению</p>
+            </div>
+        </section>
+
+        <!-- Детальные курсы -->
+        <section>
+            <div class="container">
+                <!-- Категория B -->
+                <div class="course-detail">
+                    <div class="course-icon">
+                        <img src="img/auto.jpg">
+                    </div>
+
+                    <div class="course-info">
+                        <span class="badge" style="margin-bottom: 12px;">Самый популярный</span>
+                        <h2>Категория B — Легковой автомобиль</h2>
+                        <div class="price-large">от 32 000 ₽</div>
+                        <p style="color: #64748b; margin-bottom: 20px;">Полный курс подготовки водителей категории B. От основ ПДД до уверенного вождения в городских условиях.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> <strong>56 часов теории</strong> — онлайн-платформа и вебинары</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>28 часов практики</strong> — индивидуальные занятия</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Автомобиль на экзамене</strong> — предоставляем машину</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>МКПП или АКПП</strong> — выбор коробки передач</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>ГСМ включён</strong> — топливо входит в стоимость</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Длительность:</strong> 2–3 месяца</li>
+                        </ul>
+                        
+                        <div class="course-guarantee">
+                            <i class="fas fa-shield-alt" style="font-size: 1.5rem;"></i>
+                            <span>Гарантия сдачи экзамена с первого раза — 98% наших учеников</span>
+                        </div>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 16px;">
+                            <i class="fas fa-paper-plane"></i> Записаться на курс B
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Категория A -->
+                <div class="course-detail">
+                    <div class="course-icon">
+                        <img src="img/moto.jpg">
+                    </div>
+                    <div class="course-info">
+                        <span class="badge" style="margin-bottom: 12px; background: #0f172a;">Новинка сезона</span>
+                        <h2>Категория A — Мотоцикл</h2>
+                        <div class="price-large">от 24 000 ₽</div>
+                        <p style="color: #64748b; margin-bottom: 20px;">Обучение вождению мотоцикла с опытными инструкторами. Теория, практика на площадке и в городе.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> <strong>16 часов теории</strong> — специфика ПДД для мотоциклистов</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>18 часов практики</strong> — автодром + город</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Экипировка в комплекте</strong> — шлем, перчатки, защита</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Мотоциклы Honda/Yamaha</strong> — надёжная техника</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Длительность:</strong> 1–1,5 месяца</li>
+                        </ul>
+                        
+                        <div class="course-guarantee">
+                            <i class="fas fa-shield-alt" style="font-size: 1.5rem;"></i>
+                            <span>Все мотоциклы проходят ежедневный техосмотр</span>
+                        </div>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 16px;">
+                            <i class="fas fa-paper-plane"></i> Записаться на курс A
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Восстановление навыков -->
+                <div class="course-detail">
+                    <div class="course-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="course-info">
+                        <h2>Восстановление навыков вождения</h2>
+                        <div class="price-large">от 1 800 ₽/час</div>
+                        <p style="color: #64748b; margin-bottom: 20px;">Для тех, у кого уже есть права, но был длительный перерыв. Индивидуальный подход и работа со страхами.</p>
+                        
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> <strong>Индивидуальный маршрут</strong> — подбираем под ваши задачи</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Работа со страхами</strong> — психологическая поддержка</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Парковка и город</strong> — отработка сложных элементов</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Гибкое расписание</strong> — выбирайте удобное время</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Длительность:</strong> от 1 занятия</li>
+                        </ul>
+                        
+                        <div class="course-guarantee">
+                            <i class="fas fa-shield-alt" style="font-size: 1.5rem;"></i>
+                            <span>90% учеников восстанавливают навыки за 3–5 занятий</span>
+                        </div>
+                        
+                        <a href="index.html#contact" class="btn-primary" style="margin-top: 16px;">
+                            <i class="fas fa-paper-plane"></i> Записаться на занятие
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ по курсам -->
+        <section style="background: #f1f5f9;">
+            <div class="container">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div style="max-width: 800px; margin: 40px auto 0;">
+                    <div style="background: white; border-radius: 16px; padding: 24px; margin-bottom: 16px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px; color: #0f172a;">
+                            <i class="fas fa-question-circle" style="color:#e11d48;"></i> Можно ли начать обучение с 16 лет?
+                        </h3>
+                        <p style="margin-top: 10px; color: #475569;">Да, обучаться на категорию B можно с 16 лет. Сдавать экзамен в ГИБДД — с 17 лет, но права выдаются только после 18 лет.</p>
+                    </div>
+                    <div style="background: white; border-radius: 16px; padding: 24px; margin-bottom: 16px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px; color: #0f172a;">
+                            <i class="fas fa-question-circle" style="color:#e11d48;"></i> Нужна ли медицинская справка?
+                        </h3>
+                        <p style="margin-top: 10px; color: #475569;">Да, медицинская справка формы 003-В/у обязательна. Мы подскажем, где её можно быстро получить.</p>
+                    </div>
+                    <div style="background: white; border-radius: 16px; padding: 24px; margin-bottom: 16px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px; color: #0f172a;">
+                            <i class="fas fa-question-circle" style="color:#e11d48;"></i> Можно ли оплатить курс в рассрочку?
+                        </h3>
+                        <p style="margin-top: 10px; color: #475569;">Да, предоставляем беспроцентную рассрочку на 3 месяца. Первый взнос — 50% от стоимости курса.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Автошкола «Драйв Мастер». Все права защищены. Лицензия № АА-123456.</p>
+            <p style="margin-top: 8px; font-size:0.9rem;">Политика конфиденциальности • Публичная оферта</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

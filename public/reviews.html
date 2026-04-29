@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — Автошкола «Драйв Мастер»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <style>
+        .reviews-hero {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #f1f5f9 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        
+        .reviews-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .review-stat {
+            text-align: center;
+        }
+        
+        .review-stat .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e11d48;
+        }
+        
+        .review-stat .label {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        
+        .reviews-grid-all {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        
+        .review-card-detailed {
+            background: white;
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+        
+        .review-card-detailed:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.08);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #64748b;
+        }
+        
+        .review-meta .name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .review-meta .date {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        
+        .review-course-badge {
+            display: inline-block;
+            background: #fff1f2;
+            color: #e11d48;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <img src="img/logo-no-bg-preview (carve.photos).png" alt="Логотип"><span>Драйв Мастер</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="tariffs.html">Цены</a>
+                <a href="instructors.html">Инструкторы</a>
+                <a href="reviews.html" style="color:#e11d48; border-bottom-color:#e11d48;">Отзывы</a>
+                <a href="index.html#contact" class="phone-header"><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="reviews-hero">
+            <div class="container">
+                <h1>Отзывы наших выпускников</h1>
+                <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Реальные истории людей, которые прошли обучение в автошколе «Драйв Мастер»</p>
+                
+                <div class="reviews-stats">
+                    <div class="review-stat">
+                        <div class="number">4.9</div>
+                        
+                        <div class="label">Средняя оценка</div>
+                    </div>
+                    <div class="review-stat">
+                        <div class="number">200+</div>
+                        <div class="label">Отзывов собрано</div>
+                    </div>
+                    <div class="review-stat">
+                        <div class="number">98%</div>
+                        <div class="label">Рекомендуют нас</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div id="reviews-container" class="reviews-grid-all">
+                    <!-- Динамическая загрузка -->
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Анна Петрова</div>
+                                <div class="date">15 марта 2026</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Категория B</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>Огромное спасибо инструктору Алексею! Очень терпеливый и грамотный преподаватель. До этого боялась садиться за руль, но после занятий страх полностью прошёл. Сдала с первого раза!</p>
+                    </div>
+                    
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Дмитрий Соколов</div>
+                                <div class="date">2 февраля 2026</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Категория A</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>Отличная мотошкола! Всё объясняют доступно, экипировка новая, мотоциклы в хорошем состоянии. Уже купил свой первый мотоцикл. Рекомендую!</p>
+                    </div>
+                    
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Елена Козлова</div>
+                                <div class="date">28 января 2026</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Восстановление навыков</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>Не садилась за руль 8 лет после получения прав. За 4 занятия с Мариной полностью восстановила уверенность. Теперь езжу каждый день!</p>
+                    </div>
+                    
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Игорь Васильев</div>
+                                <div class="date">10 декабря 2025</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Категория B (Комфорт)</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>Выбрал тариф «Комфорт» — очень доволен! 36 часов практики дали отличную уверенность. Отдельное спасибо за помощь с записью в ГИБДД.</p>
+                    </div>
+                    
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Ольга Морозова</div>
+                                <div class="date">5 ноября 2025</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Категория B (Премиум)</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>Премиум-пакет полностью оправдал ожидания. Индивидуальные занятия, автомобиль на экзамене, поддержка на всех этапах. Сдала без единой ошибки!</p>
+                    </div>
+                    
+                    <div class="review-card-detailed">
+                        <div class="review-header">
+                            <div class="review-avatar"><i class="fas fa-user"></i></div>
+                            <div class="review-meta">
+                                <div class="name">Сергей Никитин</div>
+                                <div class="date">18 октября 2025</div>
+                            </div>
+                        </div>
+                        <span class="review-course-badge">Категория A</span>
+                        <div class="stars" style="margin-bottom:12px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>Давно мечтал о категории A. Инструктор Денис — профессионал своего дела. Всё чётко, понятно, с первого раза сдал площадку и город!</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <p style="color: #64748b; margin-bottom: 20px;">Уже прошли обучение? Оставьте свой отзыв!</p>
+                    <a href="index.html#contact" class="btn-primary">
+                        <i class="fas fa-pen"></i> Написать отзыв
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Автошкола «Драйв Мастер». Все права защищены. Лицензия № АА-123456.</p>
+            <p style="margin-top: 8px; font-size:0.9rem;">Политика конфиденциальности • Публичная оферта</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
